@@ -61,27 +61,10 @@
       }
     }
 
-    @keyframes innerColorLight {
-      0% {
-        background-position: 0% 50%;
-        filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.9));
-      }
-      50% {
-        background-position: 100% 50%;
-        filter: drop-shadow(0 0 16px rgba(236, 72, 153, 0.95));
-      }
-      100% {
-        background-position: 0% 50%;
-        filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.9));
-      }
-    }
-
-    .color-light-text {
-      background: linear-gradient(90deg, #22d3ee, #4ade80, #facc15, #ec4899, #a855f7, #22d3ee);
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: innerColorLight 2.6s linear infinite;
+    @keyframes textHue {
+      0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(34, 211, 238, 0.9)); }
+      50% { filter: hue-rotate(90deg) drop-shadow(0 0 16px rgba(236, 72, 153, 0.95)); }
+      100% { filter: hue-rotate(180deg) drop-shadow(0 0 10px rgba(74, 222, 128, 0.9)); }
     }
 
     .st-bubble {
@@ -117,14 +100,14 @@
       width: 92%;
       height: 92%;
       display: block;
-      animation: innerColorLight 3s linear infinite;
+      animation: textHue 3s linear infinite;
     }
 
     .st-panel {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(304px, calc(100vw - 18px));
+      width: min(306px, calc(100vw - 18px));
       border-radius: 20px;
       padding: 2.5px;
       background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899, #22c55e, #22d3ee);
@@ -148,8 +131,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-bottom: 8px;
-      margin-bottom: 9px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
       border-bottom: 1px solid rgba(232, 121, 249, 0.38);
       cursor: grab;
       touch-action: none;
@@ -196,6 +179,8 @@
       font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.5px;
+      color: #38bdf8;
+      animation: textHue 3s linear infinite;
     }
 
     .st-head-right {
@@ -283,6 +268,27 @@
       min-height: 13px;
     }
 
+    .st-period-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1228;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 9px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+
+    .st-period-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #facc15;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+    }
+
     .st-top-boxes {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -295,7 +301,7 @@
       border: 1.5px solid rgba(34, 211, 238, 0.75);
       box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 14px rgba(34, 211, 238, 0.18);
       border-radius: 11px;
-      padding: 9px 6px;
+      padding: 8px 6px;
       text-align: center;
     }
 
@@ -304,16 +310,16 @@
       border: 1.5px solid rgba(236, 72, 153, 0.75);
       box-shadow: 0 0 16px rgba(236, 72, 153, 0.35), inset 0 0 14px rgba(236, 72, 153, 0.18);
       border-radius: 11px;
-      padding: 9px 6px;
+      padding: 8px 6px;
       text-align: center;
     }
 
     .st-lbl {
       display: block;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       color: #cbd5e1;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .st-sig {
@@ -321,13 +327,17 @@
       font-size: 22px;
       font-weight: 900;
       line-height: 1.1;
+      color: #4ade80;
+      animation: textHue 2.6s linear infinite;
     }
 
     .st-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 900;
       line-height: 1.05;
+      color: #f472b6;
+      animation: textHue 2.8s linear infinite;
     }
 
     .st-conf {
@@ -343,7 +353,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       margin-bottom: 5px;
     }
@@ -351,6 +361,8 @@
     .st-conf-top strong {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
+      color: #22d3ee;
+      animation: textHue 3s linear infinite;
     }
 
     .st-bar {
@@ -382,7 +394,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       margin-bottom: 6px;
       padding: 0 2px;
@@ -390,13 +402,15 @@
 
     .st-timer-badge {
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(236, 72, 153, 0.2));
-      border: 1.5px solid rgba(74, 222, 128, 0.7);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+      color: #4ade80;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.55);
       padding: 2px 9px;
-      border-radius: 9px;
+      border-radius: 8px;
+      line-height: 1.1;
     }
 
     .st-rows {
@@ -410,18 +424,28 @@
       border: 1px solid rgba(168, 85, 247, 0.28);
       box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.1);
       border-radius: 7px;
-      padding: 5px 8px;
+      padding: 5px 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
+      gap: 4px;
+    }
+
+    .st-row-period {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      color: #cbd5e1;
+      letter-spacing: -0.2px;
     }
 
     .st-row-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
+      color: #facc15;
+      animation: textHue 2.8s linear infinite;
     }
   </style>
 </head>
@@ -459,7 +483,7 @@
           <div class="st-mini-logo">
             <div class="st-mini-inner" id="headLogoSlot"></div>
           </div>
-          <div class="st-title color-light-text">ST-TEAM-X1</div>
+          <div class="st-title">ST-TEAM-X1</div>
         </div>
         <div class="st-head-right">
           <span class="st-online">● Online</span>
@@ -477,21 +501,26 @@
       </div>
 
       <div id="signalView" class="hidden">
+        <div class="st-period-bar">
+          <span style="color:#94a3b8;">PERIOD</span>
+          <span class="st-period-val" id="livePeriod">20261210100051048</span>
+        </div>
+
         <div class="st-top-boxes">
           <div class="st-box-cyan">
             <span class="st-lbl">Current Signal</span>
-            <div class="st-sig color-light-text" id="sigText">BIG ▲</div>
+            <div class="st-sig" id="sigText">BIG ▲</div>
           </div>
           <div class="st-box-pink">
             <span class="st-lbl">Next Number</span>
-            <div class="st-num color-light-text" id="numText">6</div>
+            <div class="st-num" id="numText">6</div>
           </div>
         </div>
 
         <div class="st-conf">
           <div class="st-conf-top">
             <span>Confidence</span>
-            <strong class="color-light-text" id="confText">94%</strong>
+            <strong id="confText">94%</strong>
           </div>
           <div class="st-bar">
             <div class="st-bar-fill" id="confBar"></div>
@@ -501,7 +530,7 @@
         <div class="st-hist">
           <div class="st-hist-top">
             <span>Live Signals History</span>
-            <span class="st-timer-badge color-light-text" id="secCountdown">30s</span>
+            <span class="st-timer-badge" id="secCountdown">30s</span>
           </div>
           <div class="st-rows" id="histRows"></div>
         </div>
@@ -518,11 +547,19 @@
     let baseSerial = 1048;
     let prevStep = -1;
 
+    function buildPeriodCode(serialNum) {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}${m}${day}10005${String(serialNum).padStart(4, '0')}`;
+    }
+
     let histData = [
-      { id: '#1047', pick: 'BIG', st: 'WIN', num: '7' },
-      { id: '#1046', pick: 'SMALL', st: 'WIN', num: '2' },
-      { id: '#1045', pick: 'BIG', st: 'WIN', num: '8' },
-      { id: '#1044', pick: 'SMALL', st: 'WIN', num: '1' }
+      { period: buildPeriodCode(1047), pick: 'BIG', st: 'WIN', num: '7' },
+      { period: buildPeriodCode(1046), pick: 'SMALL', st: 'WIN', num: '2' },
+      { period: buildPeriodCode(1045), pick: 'BIG', st: 'WIN', num: '8' },
+      { period: buildPeriodCode(1044), pick: 'SMALL', st: 'WIN', num: '1' }
     ];
 
     function startHackMatrix() {
@@ -606,22 +643,24 @@
         div.className = 'st-row';
         const col = item.pick === 'BIG' ? '#38bdf8' : '#e879f9';
         div.innerHTML = `
-          <span style="color:#94a3b8;">${item.id}</span>
+          <span class="st-row-period">${item.period}</span>
           <span style="color:${col};">${item.pick}</span>
           <span style="color:#4ade80;">✔ ${item.st}</span>
-          <span class="st-row-num color-light-text">${item.num}</span>
+          <span class="st-row-num">${item.num}</span>
         `;
         wrap.appendChild(div);
       });
     }
 
-    function drawCurrent(n) {
-      const d = makeSignal(n);
-      const sEl = document.getElementById('sigText');
-      sEl.innerText = d.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
+    function drawCurrent(serialNum) {
+      const d = makeSignal(serialNum);
+      document.getElementById('livePeriod').textContent = buildPeriodCode(serialNum);
 
-      document.getElementById('numText').innerText = String(d.nextNum);
-      document.getElementById('confText').innerText = `${d.conf}%`;
+      const sEl = document.getElementById('sigText');
+      sEl.textContent = d.pick === 'BIG' ? 'BIG ▲' : 'SMALL ▼';
+
+      document.getElementById('numText').textContent = String(d.nextNum);
+      document.getElementById('confText').textContent = `${d.conf}%`;
       document.getElementById('confBar').style.width = `${d.conf}%`;
     }
 
@@ -633,7 +672,7 @@
 
       const secEl = document.getElementById('secCountdown');
       if (secEl) {
-        secEl.innerText = `${String(rem).padStart(2, '0')}s`;
+        secEl.textContent = `${String(rem).padStart(2, '0')}s`;
       }
 
       if (step !== prevStep) {
@@ -641,7 +680,7 @@
           const oldNum = baseSerial + prevStep;
           const oldSig = makeSignal(oldNum);
           histData.unshift({
-            id: `#${oldNum}`,
+            period: buildPeriodCode(oldNum),
             pick: oldSig.pick,
             st: 'WIN',
             num: String(oldSig.nextNum)
